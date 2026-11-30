@@ -35,3 +35,7 @@
  .studyStage .controls{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:5;background:var(--background);padding:10px 0;margin-top:-10px;min-height:0;align-items:stretch}
  .studyStage .controls>button{width:100%;min-height:52px}
 }
+.modeSwitch{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--border-control);border-radius:var(--radius-pill);background:var(--surface)}
+.modeSwitch button{font:inherit;font-size:13px;font-weight:600;padding:6px 14px;min-height:32px;border:0;border-radius:var(--radius-pill);background:none;color:var(--text-soft);cursor:pointer}
+.modeSwitch button[aria-pressed="true"]{background:var(--primary-soft);color:var(--primary)}
+.modeSwitch button:disabled{cursor:default;opacity:.6}

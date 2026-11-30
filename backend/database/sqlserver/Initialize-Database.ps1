@@ -21,7 +21,8 @@ $migrations = @(
     @('008-hsk-google','08-hsk-google.sql'),
     @('009-user-profile','09-user-profile.sql'),
     @('010-workspace-roles','10-workspace-roles.sql'),
-    @('011-password-recovery','11-password-recovery.sql')
+    @('011-password-recovery','11-password-recovery.sql'),
+    @('012-exercise-types','12-exercise-types.sql')
 )
 foreach ($migration in $migrations) {
     $version = $migration[0]

@@ -12,7 +12,9 @@ public sealed record ReviewRequest(
     [Range(1,long.MaxValue,ErrorMessage="ID từ phải là số nguyên dương.")] long WordId,
     [Range(1,4,ErrorMessage="Mức đánh giá phải từ 1 đến 4.")] int Rating,
     Guid EventId,
-    [Range(0,3600000,ErrorMessage="Thời gian học phải từ 0 đến 3.600.000 ms.")] int DurationMs);
+    [Range(0,3600000,ErrorMessage="Thời gian học phải từ 0 đến 3.600.000 ms.")] int DurationMs,
+    [StringLength(20)] string? Exercise=null,
+    bool? Correct=null);
 public sealed record LoginResult(Guid UserId,string Role,string Name,string Token,string? RefreshToken=null);
 public sealed record SessionRecord(Guid SessionId,Actor Actor,DateTime ExpiresAt);
 public sealed record AccountResult(Guid UserId,string Role,string Name);

@@ -106,3 +106,4 @@
 .how p { margin-top: 8px; max-width: 64ch; line-height: 1.7; }
 @media (max-width: 760px) { .queue li { grid-template-columns: 56px 1fr; } .queue li em { grid-column: 1 / -1; white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+.resultType{color:var(--text-soft);font-size:12px}

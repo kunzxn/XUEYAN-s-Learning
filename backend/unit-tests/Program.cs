@@ -132,3 +132,26 @@ foreach(var invalid in new[]{("Mail:Port","465"),("Mail:Port","invalid"),("Mail:
 try{LoadMail(new());throw new Exception("Production silently fell back to local mail");}catch(ApiError e){Assert(e.Status==503,"production requires real SMTP configuration");}
 var localMail=RecoveryMailSettings.Load(new ConfigurationBuilder().Build(),new Microsoft.Extensions.Hosting.Internal.HostingEnvironment{EnvironmentName="Development"});
 Assert(localMail.Local&&localMail.WebOrigin=="http://localhost:3000","local-only fallback remains explicit in Development");
+
+// Exercise planner: từ mới dễ, càng ôn càng khó; vừa quên thì lùi về dạng dễ.
+Assert(ExercisePlanner.Pick(0,null,7)==ExercisePlanner.MeaningChoice,"new word starts with meaning recognition");
+Assert(ExercisePlanner.Pick(1,3,7)==ExercisePlanner.ListenChoice,"second exposure is listening");
+Assert(ExercisePlanner.Pick(2,3,7)==ExercisePlanner.HanziChoice,"third exposure recalls the character");
+Assert(ExercisePlanner.Pick(9,1,7)==ExercisePlanner.MeaningChoice,"a lapse falls back to recognition");
+var advanced=Enumerable.Range(3,8).Select(r=>ExercisePlanner.Pick(r,3,7)).ToHashSet();
+Assert(advanced.SetEquals(new[]{ExercisePlanner.PinyinInput,ExercisePlanner.HanziChoice,ExercisePlanner.ToneChoice,ExercisePlanner.ListenChoice}),"mature words rotate through every advanced exercise");
+Assert(ExercisePlanner.Pick(3,3,1)!=ExercisePlanner.Pick(3,3,2),"words at the same stage get different exercises");
+Assert(ExercisePlanner.Pick(5,4,42)==ExercisePlanner.Pick(5,4,42),"planner is deterministic");
+Assert(!ExercisePlanner.IsGraded(ExercisePlanner.Flashcard)&&ExercisePlanner.IsGraded(ExercisePlanner.ToneChoice)&&!ExercisePlanner.IsGraded("unknown"),"only known non-flashcard types are graded");
+var reviewId=Guid.NewGuid();
+RequestValidation.Review(new(1,3,reviewId,100));
+RequestValidation.Review(new(1,3,reviewId,100,ExercisePlanner.Flashcard));
+RequestValidation.Review(new(1,1,reviewId,100,ExercisePlanner.ToneChoice,false));
+RequestValidation.Review(new(1,4,reviewId,100,ExercisePlanner.PinyinInput,true));
+Console.WriteLine("PASS legacy, flashcard and graded reviews are accepted");
+foreach(var (bad,field) in new[]{(new ReviewRequest(1,3,reviewId,100,"essay",true),"exercise"),(new ReviewRequest(1,3,reviewId,100,ExercisePlanner.MeaningChoice),"correct"),(new ReviewRequest(1,3,reviewId,100,ExercisePlanner.Flashcard,true),"correct"),(new ReviewRequest(1,3,reviewId,100,null,true),"correct"),(new ReviewRequest(1,3,reviewId,100,ExercisePlanner.HanziChoice,false),"rating"),(new ReviewRequest(1,1,reviewId,100,ExercisePlanner.HanziChoice,true),"rating")}){
+ try{RequestValidation.Review(bad);throw new Exception("Inconsistent review accepted: "+field);}catch(ApiError e){Assert(e.Fields?.ContainsKey(field)==true,"review rejects inconsistent "+field);}
+}
+Assert(ExercisePlanner.Glosses("Sắp xếp, thu xếp").SetEquals(new[]{"sắp xếp","thu xếp"}),"glosses split and normalize");
+Assert(ExercisePlanner.Glosses("love, like, be fond of").Overlaps(ExercisePlanner.Glosses("Love; cherish")),"overlapping glosses are detected");
+Assert(!ExercisePlanner.Glosses("an toàn").Overlaps(ExercisePlanner.Glosses("lắp đặt, cài đặt")),"distinct meanings do not overlap");

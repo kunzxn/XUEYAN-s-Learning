@@ -20,6 +20,12 @@ public static class RequestValidation
         if (request.Rating is < 1 or > 4) errors["rating"] = ["Mức đánh giá phải từ 1 đến 4."];
         if (request.EventId == Guid.Empty) errors["eventId"] = ["Mã thao tác phải là UUID khác rỗng."];
         if (request.DurationMs is < 0 or > 3600000) errors["durationMs"] = ["Thời gian học phải từ 0 đến 3.600.000 ms."];
+        if (request.Exercise is not null && !ExercisePlanner.Types.Contains(request.Exercise)) errors["exercise"] = ["Dạng bài không hợp lệ."];
+        else if (request.Exercise is not null && ExercisePlanner.IsGraded(request.Exercise) && request.Correct is null) errors["correct"] = ["Bài tự chấm cần kết quả đúng/sai."];
+        else if ((request.Exercise is null || !ExercisePlanner.IsGraded(request.Exercise)) && request.Correct is not null) errors["correct"] = ["Chỉ bài tự chấm mới gửi kết quả đúng/sai."];
+        // Trả lời sai luôn là “Quên”; trả lời đúng không được chấm là “Quên”.
+        if (request.Correct == false && request.Rating != 1) errors["rating"] = ["Câu trả lời sai phải có mức đánh giá 1."];
+        if (request.Correct == true && request.Rating == 1) errors["rating"] = ["Câu trả lời đúng cần mức đánh giá từ 2 đến 4."];
         Throw(errors);
     }
     public static void Admin(string resource, JsonElement body, bool update)

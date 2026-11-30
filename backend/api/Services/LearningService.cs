@@ -8,6 +8,7 @@ public interface ILearningService
     Task<object> Unseen(Actor actor,string ids);
     Task<object> Queue(Actor actor,string ids);
     Task<object> Results(Actor actor,string events);
+    Task<object> Exercises(Actor actor,string ids);
     Task Review(Actor actor,ReviewRequest request);
 }
 public sealed class LearningService(ILearningRepository repository,IEfReadRepository reads,IPublishedWordCache cache):ILearningService
@@ -20,6 +21,7 @@ public sealed class LearningService(ILearningRepository repository,IEfReadReposi
     public Task<object> Unseen(Actor actor,string ids)=>repository.Unseen(actor,ids);
     public Task<object> Queue(Actor actor,string ids)=>repository.Queue(actor,ids);
     public Task<object> Results(Actor actor,string events)=>repository.Results(actor,events);
+    public Task<object> Exercises(Actor actor,string ids)=>repository.Exercises(actor,ids);
     public Task Review(Actor actor,ReviewRequest request){
         RequestValidation.Review(request);
         return repository.Save(actor,request);

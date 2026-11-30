@@ -45,7 +45,7 @@ public sealed partial class LearningRepository {
   if(parts.Length is <1 or >20||parts.Any(id=>!Guid.TryParse(id,out var parsed)||parsed==Guid.Empty)||parts.Distinct().Count()!=parts.Length)throw new ApiError(400,"Danh sách lượt học không hợp lệ (tối đa 20).");
   await using var connection=await db.Open();
   var rows=await Database.Query(connection,"""
-   SELECT e.ClientEventId AS EventId,e.WordId,w.Simplified,w.Pinyin,w.MeaningVi,w.MeaningEn,e.Rating,e.DurationMs,e.ReviewedAt
+   SELECT e.ClientEventId AS EventId,e.WordId,w.Simplified,w.Pinyin,w.MeaningVi,w.MeaningEn,e.Rating,e.IsCorrect,e.ExerciseType,e.DurationMs,e.ReviewedAt
    FROM learning.ReviewEvents e JOIN catalog.Words w ON w.WordId=e.WordId
    WHERE e.UserId=@user AND e.ClientEventId IN (SELECT TRY_CONVERT(uniqueidentifier,value) FROM STRING_SPLIT(@events,','))
    ORDER BY e.ReviewedAt,e.ReviewEventId

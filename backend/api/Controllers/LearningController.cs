@@ -12,5 +12,6 @@ public sealed class LearningController(ILearningService service,ICurrentActor cu
     [HttpGet("overview")] public async Task<object> Overview()=>await service.Overview(await current.Require());
     [HttpGet("queue")] public async Task<object> Queue([FromQuery]string ids)=>await service.Queue(await current.Require(),ids);
     [HttpGet("results")] public async Task<object> Results([FromQuery]string events)=>await service.Results(await current.Require(),events);
+    [HttpGet("exercises")] public async Task<object> Exercises([FromQuery]string ids)=>await service.Exercises(await current.Require(),ids);
     [HttpPost("reviews")] public async Task<object> Review(ReviewRequest request){await service.Review(await current.Require(),request);return new{message="Đã lưu kết quả học vào SQL Server."};}
 }

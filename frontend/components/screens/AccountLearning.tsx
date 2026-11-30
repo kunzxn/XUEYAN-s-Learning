@@ -8,10 +8,11 @@ import {WorkspaceLayout} from "@/components/ui/Layouts";
 import {Button,Card,Input,PageTitle,s} from "@/components/ui/Primitives";
 import type {CatalogWord} from "./HskScreens";
 import l from "./learning.module.css";
+import {EXERCISE_LABELS,type ExerciseType} from "@/lib/exercises";
 
 type Learned=CatalogWord&{repetitions:number;lastReviewedAt:string;nextReviewAt:string};
 type Overview={recentDays?:string[];learned:number;due:number;reviewedToday:number;firstReviewsToday:number;goal:number;streak:number};
-type Result=CatalogWord&{wordId:number;eventId:string;rating:number;durationMs:number;reviewedAt:string};
+type Result=CatalogWord&{wordId:number;eventId:string;rating:number;durationMs:number;reviewedAt:string;isCorrect:boolean|null;exerciseType:ExerciseType|null};
 function useData<T>(path:string){
  const [data,setData]=useState<T>();const [error,setError]=useState("");const [loading,setLoading]=useState(true);
  const load=useCallback(async()=>{setLoading(true);setError("");try{setData(await api<T>(path));}catch(e){setError((e as Error).message);}finally{setLoading(false);}},[path]);
@@ -65,8 +66,8 @@ export function AccountResults({events}:{events?:string}){
  return <WorkspaceLayout live><PageTitle title="Kết quả đã lưu" description="Kết quả được đọc lại từ tài khoản trên hệ thống."/>{!events?<Card><p>Chưa có phiên học được chọn.</p><Link href="/progress">Xem tiến độ đã lưu</Link></Card>:<><Feedback loading={loading} error={error} retry={()=>void load()}/>{!loading&&!error&&data&&<>
   <section className={l.result} aria-labelledby="result-title"><span className={l.resultSeal} lang="zh-Hans" aria-hidden="true">完</span>
    <h2 id="result-title">Hoàn thành {total} lượt học</h2>
-   <p>{remembered} lượt bạn tự đánh giá là nhớ hoặc dễ · {Math.round(data.reduce((sum,w)=>sum+w.durationMs,0)/1000)} giây học. Đây là mức tự đánh giá ghi nhớ, không phải điểm kiểm tra.</p>
+   {(()=>{const graded=data.filter(w=>w.isCorrect!==null);const right=graded.filter(w=>w.isCorrect).length;const seconds=Math.round(data.reduce((sum,w)=>sum+w.durationMs,0)/1000);return graded.length?<p>Trả lời đúng <strong>{right}/{graded.length}</strong> bài tập{graded.length<total?` · ${total-graded.length} thẻ lật tự đánh giá`:""} · {seconds} giây học.</p>:<p>{remembered} lượt bạn tự đánh giá là nhớ hoặc dễ · {seconds} giây học. Đây là mức tự đánh giá ghi nhớ, không phải điểm kiểm tra.</p>;})()}
    {total>0&&<><div className={l.split} role="img" aria-label={counts.map((n,i)=>`${RATING_LABELS[i+1]} ${n}`).join(", ")}>{counts.map((n,i)=>n>0&&<span key={i} data-r={i+1} style={{flexGrow:n}}/>)}</div><ul className={l.legend}>{counts.map((n,i)=><li key={i} data-r={i+1}><i/>{RATING_LABELS[i+1]} <strong>{n}</strong></li>)}</ul></>}
   </section>
-  <Card><ul className={l.resultList}>{data.map((w,i)=><li key={w.eventId} style={{"--i":Math.min(i,14)} as React.CSSProperties}><strong lang="zh-Hans">{w.simplified}</strong><span>{w.pinyin}</span><em data-r={w.rating}>{RATING_LABELS[w.rating]}</em></li>)}</ul></Card></>}</>}<div className={s.actions}><Link className={s.button} href="/dashboard">Về Dashboard</Link><Link className={`${s.button} ${s.secondary}`} href="/progress">Xem tiến độ</Link></div></WorkspaceLayout>;
+  <Card><ul className={l.resultList}>{data.map((w,i)=><li key={w.eventId} style={{"--i":Math.min(i,14)} as React.CSSProperties}><strong lang="zh-Hans">{w.simplified}</strong><span>{w.pinyin}{w.exerciseType&&w.exerciseType!=="flashcard"&&<small className={l.resultType}> · {EXERCISE_LABELS[w.exerciseType]}{w.isCorrect===false?" · sai":""}</small>}</span><em data-r={w.rating}>{RATING_LABELS[w.rating]}</em></li>)}</ul></Card></>}</>}<div className={s.actions}><Link className={s.button} href="/dashboard">Về Dashboard</Link><Link className={`${s.button} ${s.secondary}`} href="/progress">Xem tiến độ</Link></div></WorkspaceLayout>;
 }

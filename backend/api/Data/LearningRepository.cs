@@ -8,6 +8,7 @@ public interface ILearningRepository {
  Task<object> Unseen(Actor actor,string ids);
  Task<object> Queue(Actor actor,string ids);
  Task<object> Results(Actor actor,string events);
+ Task<object> Exercises(Actor actor,string ids);
  Task Save(Actor actor,ReviewRequest review);
 }
 public sealed partial class LearningRepository(Database db,ISpacedRepetitionScheduler scheduler,TimeProvider clock,IEfReadRepository reads):ILearningRepository {
@@ -46,10 +47,10 @@ public sealed partial class LearningRepository(Database db,ISpacedRepetitionSche
     IF NOT EXISTS(SELECT 1 FROM catalog.Words WHERE WordId=@word AND Status='published') THROW 51021,'Word unavailable.',1;
     DECLARE @session uniqueidentifier=NEWID();
     INSERT learning.StudySessions(StudySessionId,UserId,Mode,Status,StartedAt,EndedAt) VALUES (@session,@user,'review','completed',@now,@now);
-    INSERT learning.ReviewEvents(UserId,StudySessionId,WordId,ClientEventId,Rating,DurationMs,ReviewedAt) VALUES (@user,@session,@word,@event,@rating,@duration,@now);
+    INSERT learning.ReviewEvents(UserId,StudySessionId,WordId,ClientEventId,Rating,IsCorrect,ExerciseType,DurationMs,ReviewedAt) VALUES (@user,@session,@word,@event,@rating,@correct,@exercise,@duration,@now);
     UPDATE learning.WordProgress SET LastReviewedAt=@now,NextReviewAt=@next,Repetitions=Repetitions+1,Lapses=Lapses+CASE WHEN @rating=1 THEN 1 ELSE 0 END,SchedulerVersion=@version,SchedulerState=@state WHERE UserId=@user AND WordId=@word;
     IF @@ROWCOUNT=0 INSERT learning.WordProgress(UserId,WordId,LastReviewedAt,NextReviewAt,Repetitions,Lapses,SchedulerVersion,SchedulerState) VALUES (@user,@word,@now,@next,1,CASE WHEN @rating=1 THEN 1 ELSE 0 END,@version,@state);
-    """,("word",review.WordId),("user",actor.UserId),("event",review.EventId),("rating",review.Rating),("duration",review.DurationMs),("now",now),("next",schedule.NextReviewAt),("version",schedule.Version),("state",schedule.State));
+    """,("word",review.WordId),("user",actor.UserId),("event",review.EventId),("rating",review.Rating),("duration",review.DurationMs),("correct",review.Correct),("exercise",review.Exercise),("now",now),("next",schedule.NextReviewAt),("version",schedule.Version),("state",schedule.State));
    command.Transaction=transaction;await command.ExecuteNonQueryAsync();transaction.Commit();
   }catch{transaction.Rollback();throw;}
  }
