@@ -1,7 +1,7 @@
 import type { GrammarLevelInfo } from "./types";
 
 export const hsk3: GrammarLevelInfo = {
-  level: "3", title: "HSK 3", stage: "Sơ cấp", officialCount: 81,
+  level: "3", title: "HSK 3", stage: "Sơ cấp", syllabusCount: 96, textbook: "新HSK教程 3",
   focus: "Sắp xếp và kể sự việc: câu 把, câu 被, bổ ngữ khả năng, các câu phức điều kiện, tăng tiến, liệt kê.",
   points: [
     {
@@ -246,8 +246,127 @@ export const hsk3: GrammarLevelInfo = {
         { zh: "他一口水也没喝。", pinyin: "Tā yì kǒu shuǐ yě méi hē.", vi: "Anh ấy không uống một ngụm nước nào." },
       ],
       exercises: [
-        { kind: "choice", prompt: "这本书一点儿___没意思。", options: ["很", "也", "就"], answer: 1 },
+        { kind: "choice", prompt: "这个电影一点儿___不好看。", options: ["很", "也", "就"], answer: 1 },
         { kind: "order", tokens: ["今天", "一点儿", "也", "不", "冷"], vi: "Hôm nay chẳng lạnh chút nào." },
+      ],
+    },
+    {
+      slug: "cai-jiu", category: "副词 · 才 / 就（时间）", categoryVi: "Phó từ",
+      title: "才 và 就 — muộn/khó hay sớm/dễ", pattern: "Thời gian/Điều kiện + 就 + V (+ 了)　·　Thời gian/Điều kiện + 才 + V",
+      summary: "就: sớm, nhanh, dễ hơn mong đợi. 才: muộn, chậm, khó hơn mong đợi.",
+      explanation: [
+        "他七点就来了 = Anh ấy 7 giờ đã đến rồi (sớm). 他十点才来 = Mãi 10 giờ anh ấy mới đến (muộn).",
+        "Câu với 才 thường KHÔNG có 了 ở cuối; câu với 就 thường có 了.",
+      ],
+      examples: [
+        { zh: "我昨天十二点才睡觉。", pinyin: "Wǒ zuótiān shí'èr diǎn cái shuì jiào.", vi: "Hôm qua mười hai giờ tôi mới đi ngủ." },
+        { zh: "他学了一个月就会说了。", pinyin: "Tā xuéle yí ge yuè jiù huì shuō le.", vi: "Anh ấy học một tháng là đã nói được rồi." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "飞机晚了，我们十一点___到北京。", options: ["就", "才"], answer: 1 },
+        { kind: "choice", prompt: "他早上六点___起床了。", options: ["就", "才"], answer: 0 },
+      ],
+    },
+    {
+      slug: "huozhe-haishi", category: "连词 · 或者 / 还是", categoryVi: "Liên từ",
+      title: "或者 và 还是 — đều là “hoặc/hay”", pattern: "Câu trần thuật: A 或者 B　·　Câu hỏi: A 还是 B？",
+      summary: "或者 dùng trong câu kể; 还是 dùng trong câu hỏi lựa chọn.",
+      explanation: [
+        "我们明天或者后天去 = Chúng ta đi ngày mai hoặc ngày kia (kể).",
+        "你明天去还是后天去？ = Bạn đi ngày mai hay ngày kia? (hỏi).",
+        "Sau 不知道/想一想 (câu hỏi gián tiếp) vẫn dùng 还是: 我不知道他去还是不去.",
+      ],
+      examples: [
+        { zh: "周末我常常看书或者看电影。", pinyin: "Zhōumò wǒ chángcháng kàn shū huòzhě kàn diànyǐng.", vi: "Cuối tuần tôi thường đọc sách hoặc xem phim." },
+        { zh: "你喜欢春天还是秋天？", pinyin: "Nǐ xǐhuan chūntiān háishi qiūtiān?", vi: "Bạn thích mùa xuân hay mùa thu?" },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "你可以坐地铁___坐公共汽车去。", options: ["或者", "还是"], answer: 0 },
+        { kind: "choice", prompt: "你要咖啡___茶？", options: ["或者", "还是"], answer: 1 },
+      ],
+    },
+    {
+      slug: "bushi-ma", category: "句类 · 反问句（不是……吗）", categoryVi: "Câu hỏi tu từ",
+      title: "不是……吗？ — chẳng phải… sao?", pattern: "不是 + … + 吗？",
+      summary: "Câu hỏi tu từ để nhắc lại điều cả hai đều biết, kèm ý ngạc nhiên hoặc trách nhẹ.",
+      explanation: [
+        "你不是说今天不来吗？ = Chẳng phải bạn nói hôm nay không đến sao? (thế mà lại đến).",
+        "Ý thật là khẳng định: 这不是你的书吗？ = Đây chính là sách của bạn mà.",
+      ],
+      examples: [
+        { zh: "你不是去过上海吗？", pinyin: "Nǐ bú shì qùguo Shànghǎi ma?", vi: "Chẳng phải bạn từng đến Thượng Hải rồi sao?" },
+        { zh: "这不是很简单吗？", pinyin: "Zhè bú shì hěn jiǎndān ma?", vi: "Cái này chẳng phải rất đơn giản sao?" },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["你", "不是", "喜欢", "喝", "咖啡", "吗"], vi: "Chẳng phải bạn thích uống cà phê sao?" },
+      ],
+    },
+    {
+      slug: "xu-huong-mo-rong", category: "句子成分 · 趋向补语（引申用法）", categoryVi: "Bổ ngữ",
+      title: "Bổ ngữ xu hướng mở rộng: 起来, 下去, 出来", pattern: "V/Adj + 起来 / 下去 / 出来",
+      summary: "Không còn chỉ hướng di chuyển mà mang nghĩa trừu tượng.",
+      explanation: [
+        "起来: bắt đầu và tiếp diễn (笑起来, 冷起来了), hoặc đánh giá (看起来很好吃).",
+        "下去: tiếp tục làm (说下去, 坚持下去). 出来: nhận ra, làm ra (听出来, 想出来).",
+      ],
+      examples: [
+        { zh: "听了这个消息，大家都笑起来了。", pinyin: "Tīngle zhège xiāoxi, dàjiā dōu xiào qilai le.", vi: "Nghe tin này, mọi người đều bật cười." },
+        { zh: "你说得很好，请说下去。", pinyin: "Nǐ shuō de hěn hǎo, qǐng shuō xiaqu.", vi: "Bạn nói hay lắm, mời nói tiếp." },
+        { zh: "我听出来了，是小王的声音。", pinyin: "Wǒ tīng chulai le, shì Xiǎo Wáng de shēngyīn.", vi: "Tôi nghe ra rồi, là giọng của Tiểu Vương." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "这个蛋糕看___很好吃。", options: ["起来", "下去", "出来"], answer: 0 },
+        { kind: "choice", prompt: "学汉语不容易，但是我要学___。", options: ["起来", "下去", "出来"], answer: 1 },
+      ],
+    },
+    {
+      slug: "ket-qua-dao-zhu", category: "句子成分 · 结果补语（到/住/上/走）", categoryVi: "Bổ ngữ",
+      title: "Bổ ngữ kết quả: 到, 住, 上, 走", pattern: "V + 到/住/上/走 (+ 了)",
+      summary: "Thêm các kết quả hay gặp: đạt được, giữ chặt, khép lại/thêm vào, rời đi.",
+      explanation: [
+        "到: đạt mục đích — 找到了 (tìm thấy rồi), 买到票了. 住: cố định lại — 记住 (nhớ kỹ), 站住 (đứng lại).",
+        "上: khép/đóng hoặc gắn vào — 关上门, 写上名字. 走: mang đi, rời khỏi — 拿走, 借走.",
+      ],
+      examples: [
+        { zh: "我终于找到我的手机了。", pinyin: "Wǒ zhōngyú zhǎodào wǒ de shǒujī le.", vi: "Cuối cùng tôi cũng tìm thấy điện thoại rồi." },
+        { zh: "请记住这个电话号码。", pinyin: "Qǐng jìzhù zhège diànhuà hàomǎ.", vi: "Xin hãy nhớ kỹ số điện thoại này." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "出门的时候，请关___门。", options: ["到", "上", "走"], answer: 1 },
+        { kind: "choice", prompt: "我的书被同学借___了。", options: ["住", "走", "上"], answer: 1 },
+      ],
+    },
+    {
+      slug: "v-zhe-v", category: "特殊句型 · 连动句（V着V）", categoryVi: "Câu đặc biệt",
+      title: "V1 着 V2 — làm việc này trong trạng thái kia", pattern: "Chủ ngữ + V1 + 着 + V2",
+      summary: "V1 着 diễn tả tư thế/cách thức đi kèm hành động chính V2.",
+      explanation: [
+        "他笑着说 = Anh ấy vừa cười vừa nói. 我们走着去吧 = Chúng ta đi bộ đến đó đi.",
+        "坐着看书 = ngồi đọc sách, 站着吃饭 = đứng ăn cơm.",
+      ],
+      examples: [
+        { zh: "老师笑着对我们说：“欢迎！”", pinyin: "Lǎoshī xiàozhe duì wǒmen shuō: “Huānyíng!”", vi: "Thầy giáo mỉm cười nói với chúng tôi: “Chào mừng!”" },
+        { zh: "学校不远，我们走着去吧。", pinyin: "Xuéxiào bù yuǎn, wǒmen zǒuzhe qù ba.", vi: "Trường không xa, chúng ta đi bộ đến đi." },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["他", "喜欢", "躺", "着", "看", "手机"], vi: "Anh ấy thích nằm xem điện thoại." },
+      ],
+    },
+    {
+      slug: "nghi-van-phiem-chi", category: "代词 · 疑问代词的任指用法", categoryVi: "Đại từ",
+      title: "谁都 / 什么都 / 哪儿都 — ai cũng, gì cũng", pattern: "Từ để hỏi + 都/也 + (不/没) + V",
+      summary: "Từ để hỏi đi với 都/也 không còn là câu hỏi mà mang nghĩa “bất kỳ”.",
+      explanation: [
+        "谁都知道 = Ai cũng biết. 我什么都不想吃 = Tôi không muốn ăn gì cả. 哪儿都没去 = Chẳng đi đâu cả.",
+        "Từ để hỏi phải đứng TRƯỚC 都/也.",
+      ],
+      examples: [
+        { zh: "这件事谁都不知道。", pinyin: "Zhè jiàn shì shéi dōu bù zhīdào.", vi: "Chuyện này không ai biết cả." },
+        { zh: "周末我哪儿也没去。", pinyin: "Zhōumò wǒ nǎr yě méi qù.", vi: "Cuối tuần tôi chẳng đi đâu cả." },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["我", "什么", "都", "不", "想", "吃"], vi: "Tôi chẳng muốn ăn gì cả." },
+        { kind: "choice", prompt: "他很有名，___都认识他。", options: ["谁", "什么", "哪儿"], answer: 0 },
       ],
     },
   ],

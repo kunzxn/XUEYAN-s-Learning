@@ -1,7 +1,7 @@
 import type { GrammarLevelInfo } from "./types";
 
 export const hsk5: GrammarLevelInfo = {
-  level: "5", title: "HSK 5", stage: "Trung cấp", officialCount: 71,
+  level: "5", title: "HSK 5", stage: "Trung cấp",
   focus: "Diễn đạt sắc thái: giả thiết bất ngờ, nhượng bộ cực đoan, kết quả trái ngược, so sánh ví von và mốc thời gian.",
   points: [
     {
@@ -85,15 +85,15 @@ export const hsk5: GrammarLevelInfo = {
     },
     {
       slug: "bude-liao", category: "句子成分 · 程度补语", categoryVi: "Bổ ngữ",
-      title: "Adj + 得不得了 / 死了 — … hết sức", pattern: "Adj/Động từ tâm lý + 得不得了　·　+ 死了",
-      summary: "Mức độ cực cao, đậm chất khẩu ngữ.",
+      title: "Adj + 得不得了 — … hết sức", pattern: "Adj/Động từ tâm lý + 得不得了",
+      summary: "Mức độ cực cao, đậm chất khẩu ngữ; nâng cấp từ 死了/得厉害 (HSK 4).",
       explanation: [
-        "他高兴得不得了 = Anh ấy vui hết sức. 热死了 = nóng chết đi được.",
-        "死了 thường dùng với cảm giác tiêu cực hoặc phóng đại: 累死了, 气死我了.",
+        "他高兴得不得了 = Anh ấy vui hết sức. 急得不得了 = sốt ruột vô cùng.",
+        "So với 死了 (HSK 4, thường tiêu cực), 得不得了 dùng được cho cả cảm xúc tích cực lẫn tiêu cực.",
       ],
       examples: [
         { zh: "听说要放假，孩子们高兴得不得了。", pinyin: "Tīngshuō yào fàng jià, háizimen gāoxìng de bùdéliǎo.", vi: "Nghe nói sắp được nghỉ, bọn trẻ vui hết sức." },
-        { zh: "今天热死了！", pinyin: "Jīntiān rè sǐ le!", vi: "Hôm nay nóng chết đi được!" },
+        { zh: "孩子找不到了，妈妈急得不得了。", pinyin: "Háizi zhǎo bu dào le, māma jí de bùdéliǎo.", vi: "Không tìm thấy con, người mẹ sốt ruột vô cùng." },
       ],
       exercises: [
         { kind: "choice", prompt: "考试通过了，她激动___。", options: ["得不得了", "不得了得", "得很不"], answer: 0 },

@@ -1,7 +1,7 @@
 import type { GrammarLevelInfo } from "./types";
 
 export const hsk2: GrammarLevelInfo = {
-  level: "2", title: "HSK 2", stage: "Sơ cấp", officialCount: 81,
+  level: "2", title: "HSK 2", stage: "Sơ cấp", syllabusCount: 78, textbook: "新HSK教程 2",
   focus: "Kể lại việc đã làm, so sánh, nêu lý do: 比, 过, 着, bổ ngữ kết quả/xu hướng/trạng thái và các câu phức đầu tiên.",
   points: [
     {
@@ -287,6 +287,143 @@ export const hsk2: GrammarLevelInfo = {
       exercises: [
         { kind: "order", tokens: ["我", "睡", "了", "八个小时"], vi: "Tôi đã ngủ tám tiếng." },
         { kind: "order", tokens: ["他", "学", "了", "一年", "汉语"], vi: "Anh ấy đã học tiếng Trung một năm." },
+      ],
+    },
+    {
+      slug: "de-de-de", category: "助词 · 结构助词 的 / 得 / 地", categoryVi: "Trợ từ",
+      title: "Phân biệt 的, 得, 地", pattern: "Định ngữ + 的 + N　·　V + 得 + Bổ ngữ　·　Trạng ngữ + 地 + V",
+      summary: "Ba chữ đều đọc “de” nhưng đứng ở ba vị trí khác nhau.",
+      explanation: [
+        "的 đứng trước DANH TỪ: 漂亮的衣服 (quần áo đẹp).",
+        "得 đứng sau ĐỘNG TỪ, nối với lời nhận xét: 跑得很快 (chạy rất nhanh).",
+        "地 đứng trước ĐỘNG TỪ, biến từ phía trước thành trạng ngữ chỉ cách thức: 高兴地说 (vui vẻ nói), 认真地学习.",
+      ],
+      examples: [
+        { zh: "她高兴地笑了。", pinyin: "Tā gāoxìng de xiào le.", vi: "Cô ấy cười một cách vui vẻ." },
+        { zh: "他写的字很好看。", pinyin: "Tā xiě de zì hěn hǎokàn.", vi: "Chữ anh ấy viết rất đẹp." },
+        { zh: "他字写得很好看。", pinyin: "Tā zì xiě de hěn hǎokàn.", vi: "Anh ấy viết chữ rất đẹp." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "孩子们开心___玩儿。", options: ["的", "得", "地"], answer: 2 },
+        { kind: "choice", prompt: "这是我妈妈做___菜。", options: ["的", "得", "地"], answer: 0 },
+        { kind: "choice", prompt: "你说___太快了。", options: ["的", "得", "地"], answer: 1 },
+      ],
+    },
+    {
+      slug: "zui-hao", category: "副词 · 程度副词 最 / 好 / 多", categoryVi: "Phó từ",
+      title: "最 (nhất), 好/多 (… quá!)", pattern: "最 + Adj/V tâm lý　·　好/多 + Adj (+ 啊)",
+      summary: "最 so sánh cao nhất; 好 và 多 trước tính từ để cảm thán.",
+      explanation: [
+        "我最喜欢夏天 = Tôi thích mùa hè nhất. 他是我们班最高的.",
+        "今天好冷啊！ = Hôm nay lạnh quá! 多漂亮啊！ = Đẹp biết bao!",
+      ],
+      examples: [
+        { zh: "在家里，我最喜欢我的房间。", pinyin: "Zài jiā li, wǒ zuì xǐhuan wǒ de fángjiān.", vi: "Ở nhà, tôi thích phòng của mình nhất." },
+        { zh: "这里的风景多美啊！", pinyin: "Zhèlǐ de fēngjǐng duō měi a!", vi: "Phong cảnh ở đây đẹp biết bao!" },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["他", "是", "我", "最", "好的", "朋友"], vi: "Anh ấy là người bạn thân nhất của tôi." },
+        { kind: "choice", prompt: "外面___冷啊，多穿点儿吧。", options: ["最", "好", "比"], answer: 1 },
+      ],
+    },
+    {
+      slug: "yijing-le", category: "固定格式 · 已经……了 / 都……了", categoryVi: "Cấu trúc cố định",
+      title: "已经……了 / 都……了 — đã… rồi", pattern: "已经 + V/Adj/Thời gian + 了　·　都 + Thời gian/Số lượng + 了",
+      summary: "已经 báo việc đã xong/đã đến; 都……了 thêm ý “đã đến mức đó rồi” (thường thấy muộn, nhiều).",
+      explanation: [
+        "我已经吃饭了 = Tôi ăn cơm rồi. 他已经走了 = Anh ấy đi rồi.",
+        "都十二点了，快睡吧 = Đã mười hai giờ rồi đấy, mau ngủ đi (nhấn mạnh muộn).",
+        "Phủ định: 还没(有) + V (+ 呢) — 我还没吃呢 = Tôi vẫn chưa ăn.",
+      ],
+      examples: [
+        { zh: "电影已经开始了。", pinyin: "Diànyǐng yǐjīng kāishǐ le.", vi: "Phim đã bắt đầu rồi." },
+        { zh: "都八点了，他怎么还没来？", pinyin: "Dōu bā diǎn le, tā zěnme hái méi lái?", vi: "Đã tám giờ rồi, sao anh ấy vẫn chưa đến?" },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["我", "已经", "做完", "作业", "了"], vi: "Tôi đã làm xong bài tập rồi." },
+        { kind: "choice", prompt: "我___没看这本书呢。", options: ["已经", "还", "都"], answer: 1 },
+      ],
+    },
+    {
+      slug: "haishi-ba", category: "固定格式 · 还是……吧", categoryVi: "Cấu trúc cố định",
+      title: "还是……吧 — tốt hơn là…", pattern: "(Chủ ngữ) + 还是 + V… + 吧",
+      summary: "Sau khi cân nhắc, đưa ra lựa chọn tốt hơn hoặc lời khuyên.",
+      explanation: [
+        "外面下雨了，你还是别去了吧 = Ngoài trời mưa rồi, bạn đừng đi thì hơn.",
+        "Khác 还是 trong câu hỏi lựa chọn (A还是B？): ở đây là câu trần thuật, kết thúc bằng 吧.",
+      ],
+      examples: [
+        { zh: "太远了，我们还是坐出租车吧。", pinyin: "Tài yuǎn le, wǒmen háishi zuò chūzūchē ba.", vi: "Xa quá, chúng ta vẫn nên đi taxi thì hơn." },
+        { zh: "你还是早点儿休息吧。", pinyin: "Nǐ háishi zǎo diǎnr xiūxi ba.", vi: "Bạn nên nghỉ sớm một chút thì hơn." },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["你", "还是", "去", "医院", "吧"], vi: "Bạn nên đi bệnh viện thì hơn." },
+      ],
+    },
+    {
+      slug: "vi-ngu-chu-vi", category: "单句 · 主谓谓语句", categoryVi: "Câu đơn",
+      title: "Câu vị ngữ chủ-vị: 他身体很好", pattern: "Chủ ngữ lớn + (Chủ ngữ nhỏ + Vị ngữ)",
+      summary: "Vị ngữ là một cụm chủ-vị nhỏ, nói về một phương diện của chủ ngữ lớn.",
+      explanation: [
+        "他身体很好 = Anh ấy sức khỏe rất tốt (về mặt sức khỏe). 我工作很忙 = Tôi công việc rất bận.",
+        "Rất hay dùng với 身体, 工作, 学习, 天气, 汉语: 这儿天气很热.",
+      ],
+      examples: [
+        { zh: "爷爷身体很好。", pinyin: "Yéye shēntǐ hěn hǎo.", vi: "Ông nội sức khỏe rất tốt." },
+        { zh: "北京冬天很冷。", pinyin: "Běijīng dōngtiān hěn lěng.", vi: "Bắc Kinh mùa đông rất lạnh." },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["我", "最近", "工作", "很", "忙"], vi: "Dạo này tôi công việc rất bận.", alts: [["最近", "我", "工作", "很", "忙"]] },
+      ],
+    },
+    {
+      slug: "lay-tinh-tu", category: "形容词 · 形容词重叠", categoryVi: "Tính từ",
+      title: "Láy tính từ: AA, AABB", pattern: "AA + 的　·　AABB + 的",
+      summary: "Lặp tính từ để miêu tả sinh động, mức độ cao; không thêm 很 nữa.",
+      explanation: [
+        "高高的 = cao cao, 大大的眼睛 = đôi mắt to tròn. Hai âm tiết láy AABB: 干干净净, 高高兴兴.",
+        "Tính từ đã láy không đi với 很/不: không nói “很干干净净”.",
+      ],
+      examples: [
+        { zh: "她有一双大大的眼睛。", pinyin: "Tā yǒu yì shuāng dàdà de yǎnjing.", vi: "Cô ấy có đôi mắt to tròn." },
+        { zh: "房间打扫得干干净净的。", pinyin: "Fángjiān dǎsǎo de gāngānjìngjìng de.", vi: "Căn phòng được quét dọn sạch sẽ tinh tươm." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "孩子们___地去上学了。", options: ["很高兴高兴", "高高兴兴"], answer: 1 },
+      ],
+    },
+    {
+      slug: "so-uoc-luong", category: "特殊表达法 · 概数表达法", categoryVi: "Cách diễn đạt",
+      title: "Số ước lượng: 几, 多", pattern: "几 + Lượng từ　·　Số tròn + 多 + Lượng từ",
+      summary: "Nói số lượng khoảng chừng: vài, hơn mười, hơn một trăm.",
+      explanation: [
+        "几个人 = vài người (trong câu trần thuật 几 = vài). 十几个 = mười mấy.",
+        "Số tròn chục/trăm + 多 + lượng từ: 二十多个 = hơn hai mươi cái, 一百多块 = hơn một trăm đồng.",
+      ],
+      examples: [
+        { zh: "教室里有二十多个学生。", pinyin: "Jiàoshì li yǒu èrshí duō ge xuésheng.", vi: "Trong lớp có hơn hai mươi học sinh." },
+        { zh: "我想买几本书。", pinyin: "Wǒ xiǎng mǎi jǐ běn shū.", vi: "Tôi muốn mua vài quyển sách." },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["这件", "衣服", "一百", "多", "块"], vi: "Cái áo này hơn một trăm tệ." },
+      ],
+    },
+    {
+      slug: "gioi-tu-cong-wang-gei", category: "介词 · 从 / 往 / 给 / 跟", categoryVi: "Giới từ",
+      title: "Giới từ 从, 往, 给, 跟", pattern: "从 + Nơi/Thời gian　·　往 + Hướng　·　给 + Người　·　跟 + Người",
+      summary: "Cụm giới từ đứng TRƯỚC động từ, khác trật tự tiếng Việt.",
+      explanation: [
+        "从 = từ: 我从越南来. 往 = về phía: 往前走 (đi thẳng về phía trước).",
+        "给 = cho/đến (người nhận): 给妈妈打电话 = gọi điện cho mẹ. 跟 = với/cùng: 跟朋友去.",
+      ],
+      examples: [
+        { zh: "我从八点到十二点上课。", pinyin: "Wǒ cóng bā diǎn dào shí'èr diǎn shàng kè.", vi: "Tôi học từ 8 giờ đến 12 giờ." },
+        { zh: "到了学校往左走。", pinyin: "Dàole xuéxiào wǎng zuǒ zǒu.", vi: "Đến trường thì rẽ trái." },
+        { zh: "晚上我给你打电话。", pinyin: "Wǎnshang wǒ gěi nǐ dǎ diànhuà.", vi: "Tối nay tôi gọi điện cho bạn." },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["我", "每天", "给", "妈妈", "打电话"], vi: "Mỗi ngày tôi gọi điện cho mẹ.", alts: [["每天", "我", "给", "妈妈", "打电话"]] },
+        { kind: "choice", prompt: "他___中国来，是我的新同学。", options: ["往", "从", "给"], answer: 1 },
       ],
     },
   ],

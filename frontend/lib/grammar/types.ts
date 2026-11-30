@@ -29,8 +29,10 @@ export type GrammarLevelInfo = {
   level: GrammarLevel;
   title: string;
   stage: string;
-  /** Số điểm ngữ pháp của cấp trong chuẩn GF0025-2021. */
-  officialCount: number;
+  /** Số điểm ngữ pháp của cấp trong đề cương thi HSK 3.0 (CTI, 11/2025); để trống khi chưa đối chiếu được. */
+  syllabusCount?: number;
+  /** Tập giáo trình 《新HSK教程》 (FLTRP × CTI, 2026) tương ứng, nếu đã phát hành. */
+  textbook?: string;
   focus: string;
   points: GrammarPoint[];
 };

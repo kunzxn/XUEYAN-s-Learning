@@ -11,10 +11,14 @@ export type { GrammarLevel, GrammarLevelInfo, GrammarPoint } from "./types";
 
 export const grammarLevels: GrammarLevelInfo[] = [hsk1, hsk2, hsk3, hsk4, hsk5, hsk6, hsk79];
 
+// Nguồn chính: đề cương thi HSK 3.0 mà bộ 《新HSK教程》 (FLTRP × CTI, 2026) bám theo.
+// Phân loại (category) giữ cách gọi của chuẩn nền GF0025-2021.
 export const GRAMMAR_SOURCE = {
-  name: "《国际中文教育中文水平等级标准》GF0025-2021 · Phụ lục A 语法等级大纲",
-  publisher: "Bộ Giáo dục CHND Trung Hoa & Ủy ban Ngôn ngữ Văn tự Quốc gia",
-  url: "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/t20210329_523304.html",
+  name: "《新版HSK考试大纲》 · 语法大纲 (11/2025)",
+  publisher: "Trung tâm Khảo thí Hán ngữ Quốc tế (CTI) — đơn vị tổ chức thi HSK",
+  url: "https://www.chinesetest.cn/syllabus",
+  textbook: "《新HSK教程》 New HSK Course (Ngoại ngữ Giáo dục & Nghiên cứu FLTRP × CTI, 2026)",
+  standard: { name: "《国际中文教育中文水平等级标准》GF0025-2021", url: "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/t20210329_523304.html" },
 };
 
 export function grammarLevel(level: string) {

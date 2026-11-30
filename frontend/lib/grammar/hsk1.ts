@@ -1,7 +1,7 @@
 import type { GrammarLevelInfo } from "./types";
 
 export const hsk1: GrammarLevelInfo = {
-  level: "1", title: "HSK 1", stage: "Sơ cấp", officialCount: 48,
+  level: "1", title: "HSK 1", stage: "Sơ cấp", syllabusCount: 70, textbook: "新HSK教程 1",
   focus: "Giới thiệu bản thân, hỏi đáp thông tin cơ bản: câu chữ 是, chữ 有, câu hỏi, phủ định và lượng từ.",
   points: [
     {
@@ -305,6 +305,166 @@ export const hsk1: GrammarLevelInfo = {
       exercises: [
         { kind: "order", tokens: ["我", "下午", "在", "家", "看书"], vi: "Buổi chiều tôi đọc sách ở nhà.", alts: [["下午", "我", "在", "家", "看书"]] },
         { kind: "order", tokens: ["他", "明天", "去", "北京"], vi: "Ngày mai anh ấy đi Bắc Kinh.", alts: [["明天", "他", "去", "北京"]] },
+      ],
+    },
+    {
+      slug: "dang-lam-zai-ne", category: "动作的态 · 进行（在/正在……呢）", categoryVi: "Thể của động từ",
+      title: "在 / 正在 …… 呢 — đang làm gì", pattern: "Chủ ngữ + (正)在 + V (+ Tân ngữ) (+ 呢)",
+      summary: "Diễn tả hành động đang diễn ra tại thời điểm nói.",
+      explanation: [
+        "他在看书 = Anh ấy đang đọc sách. 正在 nhấn mạnh “ngay lúc này”; 呢 cuối câu làm câu tự nhiên hơn, có thể dùng một mình: 他看书呢.",
+        "Phủ định: 没(在) + V — 他没在看书, không nói “不在看书” với nghĩa “không đang”.",
+      ],
+      examples: [
+        { zh: "妈妈正在做饭呢。", pinyin: "Māma zhèngzài zuò fàn ne.", vi: "Mẹ đang nấu cơm." },
+        { zh: "你在做什么？——我在上网。", pinyin: "Nǐ zài zuò shénme? — Wǒ zài shàng wǎng.", vi: "Bạn đang làm gì? — Tôi đang lên mạng." },
+        { zh: "他没在睡觉，他在学习。", pinyin: "Tā méi zài shuì jiào, tā zài xuéxí.", vi: "Anh ấy không ngủ, anh ấy đang học." },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["我们", "正在", "上课", "呢"], vi: "Chúng tôi đang học." },
+        { kind: "choice", prompt: "他___在打电话，他在看电视。", options: ["不", "没"], answer: 1 },
+      ],
+    },
+    {
+      slug: "pho-tu-ye-dou", category: "副词 · 也 / 都", categoryVi: "Phó từ",
+      title: "也 và 都 — cũng, đều", pattern: "Chủ ngữ + 也/都 + V/Adj　·　也都",
+      summary: "也, 都 luôn đứng sau chủ ngữ, trước động từ/tính từ — không đứng đầu câu.",
+      explanation: [
+        "我也是学生 = Tôi cũng là học sinh. Không nói “也我是学生”.",
+        "都 = đều, tổng hợp những gì đứng TRƯỚC nó: 我们都喜欢 = Chúng tôi đều thích. Có cả hai thì 也 đứng trước 都: 他们也都来了.",
+        "都不 = đều không (phủ định toàn bộ); 不都 = không phải tất cả.",
+      ],
+      examples: [
+        { zh: "他是老师，我也是老师。", pinyin: "Tā shì lǎoshī, wǒ yě shì lǎoshī.", vi: "Anh ấy là giáo viên, tôi cũng là giáo viên." },
+        { zh: "我们都是中国人。", pinyin: "Wǒmen dōu shì Zhōngguó rén.", vi: "Chúng tôi đều là người Trung Quốc." },
+        { zh: "他们不都喝咖啡。", pinyin: "Tāmen bù dōu hē kāfēi.", vi: "Họ không phải ai cũng uống cà phê." },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["我", "也", "喜欢", "喝茶"], vi: "Tôi cũng thích uống trà." },
+        { kind: "order", tokens: ["我们", "也", "都", "去", "了"], vi: "Chúng tôi cũng đều đi rồi." },
+        { kind: "choice", prompt: "他们___不是学生，都是老师。", options: ["都", "也"], answer: 0, explain: "“Đều không phải” → 都不." },
+      ],
+    },
+    {
+      slug: "cau-hai-tan-ngu", category: "特殊句型 · 双宾语句", categoryVi: "Câu đặc biệt",
+      title: "Câu hai tân ngữ: cho ai cái gì", pattern: "Chủ ngữ + V + Người (O1) + Vật (O2)",
+      summary: "Một số động từ (给, 教, 问, 送, 告诉) mang hai tân ngữ: người trước, vật sau.",
+      explanation: [
+        "我给你一本书 = Tôi đưa bạn một quyển sách. Người nhận đứng ngay sau động từ, vật đứng sau cùng.",
+        "老师教我们汉语 = Thầy dạy chúng tôi tiếng Trung. 我问你一个问题 = Tôi hỏi bạn một câu.",
+      ],
+      examples: [
+        { zh: "妈妈给我一百块钱。", pinyin: "Māma gěi wǒ yìbǎi kuài qián.", vi: "Mẹ cho tôi một trăm đồng." },
+        { zh: "王老师教我们汉语。", pinyin: "Wáng lǎoshī jiāo wǒmen Hànyǔ.", vi: "Thầy Vương dạy chúng tôi tiếng Trung." },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["我", "给", "你", "一杯", "茶"], vi: "Tôi đưa bạn một tách trà." },
+        { kind: "order", tokens: ["我", "想", "问", "你", "一个", "问题"], vi: "Tôi muốn hỏi bạn một câu hỏi." },
+      ],
+    },
+    {
+      slug: "tro-tu-ba-ne", category: "语气助词 · 吧 / 呢", categoryVi: "Trợ từ ngữ khí",
+      title: "吧 và 呢 cuối câu", pattern: "Câu + 吧（đề nghị/đoán）　·　N + 呢？（còn… thì sao）",
+      summary: "吧 làm câu thành lời rủ, đề nghị hoặc đoán; 呢 hỏi ngược lại “còn … thì sao?”.",
+      explanation: [
+        "我们走吧 = Chúng ta đi thôi (rủ rê). 你是学生吧？ = Bạn là học sinh phải không? (đoán, gần chắc).",
+        "我很好，你呢？ = Tôi khỏe, còn bạn? 我的书呢？ = Sách của tôi đâu rồi?",
+      ],
+      examples: [
+        { zh: "太晚了，我们回家吧。", pinyin: "Tài wǎn le, wǒmen huí jiā ba.", vi: "Muộn quá rồi, chúng ta về nhà thôi." },
+        { zh: "我喝茶，你呢？", pinyin: "Wǒ hē chá, nǐ ne?", vi: "Tôi uống trà, còn bạn?" },
+        { zh: "你是新来的同学吧？", pinyin: "Nǐ shì xīn lái de tóngxué ba?", vi: "Bạn là bạn học mới đến phải không?" },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "我是越南人，你___？", options: ["呢", "吧", "吗"], answer: 0 },
+        { kind: "choice", prompt: "我们一起去吃饭___！", options: ["呢", "吧", "的"], answer: 1 },
+      ],
+    },
+    {
+      slug: "cau-vi-ngu-danh-tu", category: "单句 · 名词谓语句", categoryVi: "Câu đơn",
+      title: "Danh từ làm vị ngữ: tuổi, ngày, giá", pattern: "Chủ ngữ + Danh từ/Số lượng (không cần 是)",
+      summary: "Khi nói tuổi, ngày tháng, thứ, giá tiền, quê quán, có thể bỏ 是.",
+      explanation: [
+        "今天星期一 = Hôm nay thứ Hai. 我二十岁 = Tôi hai mươi tuổi. 这个十块 = Cái này mười đồng.",
+        "Phủ định phải thêm 不是: 今天不是星期一 (không nói “今天不星期一”).",
+      ],
+      examples: [
+        { zh: "明天十月一号。", pinyin: "Míngtiān shí yuè yī hào.", vi: "Ngày mai là mùng 1 tháng 10." },
+        { zh: "我妹妹八岁。", pinyin: "Wǒ mèimei bā suì.", vi: "Em gái tôi tám tuổi." },
+        { zh: "今天不是星期天。", pinyin: "Jīntiān bú shì xīngqītiān.", vi: "Hôm nay không phải Chủ nhật." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "他今年___二十五岁。", options: ["不", "不是"], answer: 1, explain: "Phủ định câu vị ngữ danh từ cần 不是." },
+        { kind: "order", tokens: ["今天", "星期", "几"], vi: "Hôm nay thứ mấy?" },
+      ],
+    },
+    {
+      slug: "gioi-tu-he-dui", category: "介词 · 和 / 对", categoryVi: "Giới từ",
+      title: "和 (cùng với) và 对 (đối với)", pattern: "A + 和 + B + 一起 + V　·　A + 对 + B + Adj/V",
+      summary: "和 nối người cùng làm; 对 chỉ đối tượng mà thái độ, tác động hướng tới.",
+      explanation: [
+        "我和朋友一起去 = Tôi đi cùng bạn. 和 cũng nối hai danh từ: 爸爸和妈妈.",
+        "他对我很好 = Anh ấy đối xử tốt với tôi. 运动对身体好 = Vận động tốt cho cơ thể.",
+        "和 không nối hai động từ hay hai câu (không nói “我吃饭和看书”).",
+      ],
+      examples: [
+        { zh: "我和妈妈一起去商店。", pinyin: "Wǒ hé māma yìqǐ qù shāngdiàn.", vi: "Tôi cùng mẹ đi cửa hàng." },
+        { zh: "老师对学生非常好。", pinyin: "Lǎoshī duì xuésheng fēicháng hǎo.", vi: "Thầy giáo đối xử với học sinh rất tốt." },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["我", "和", "同学", "一起", "学习"], vi: "Tôi học cùng bạn học." },
+        { kind: "choice", prompt: "喝水___身体好。", options: ["和", "对", "在"], answer: 1 },
+      ],
+    },
+    {
+      slug: "dong-luong-yixia", category: "句子成分 · 数量补语（动量）", categoryVi: "Bổ ngữ",
+      title: "V + 一下 / V + số lần", pattern: "V + 一下　·　V + 了 + Số + 次",
+      summary: "一下 làm hành động nhẹ nhàng, ngắn; 次 đếm số lần.",
+      explanation: [
+        "你看一下 = Bạn xem qua một chút. 请等一下 = Xin đợi một chút.",
+        "我去了两次 = Tôi đã đi hai lần. Với người/địa điểm, số lần thường đứng sau: 我去过北京一次.",
+      ],
+      examples: [
+        { zh: "请你介绍一下。", pinyin: "Qǐng nǐ jièshào yíxià.", vi: "Mời bạn giới thiệu một chút." },
+        { zh: "这个电影我看了三次。", pinyin: "Zhège diànyǐng wǒ kànle sān cì.", vi: "Bộ phim này tôi đã xem ba lần." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "请等___，我马上来。", options: ["一下", "一次", "一个"], answer: 0 },
+        { kind: "order", tokens: ["我", "来", "了", "两次"], vi: "Tôi đã đến hai lần." },
+      ],
+    },
+    {
+      slug: "youdianr-yidianr", category: "副词 · 有（一）点儿", categoryVi: "Phó từ",
+      title: "有点儿 và 一点儿 — hơi, một chút", pattern: "有点儿 + Adj（hơi…, thường không hài lòng）　·　Adj/V + 一点儿",
+      summary: "有点儿 đứng TRƯỚC tính từ; 一点儿 đứng SAU tính từ/động từ.",
+      explanation: [
+        "今天有点儿冷 = Hôm nay hơi lạnh (than phiền nhẹ).",
+        "便宜一点儿吧 = Rẻ hơn một chút đi. 我会说一点儿汉语 = Tôi biết nói một chút tiếng Trung.",
+      ],
+      examples: [
+        { zh: "这件衣服有点儿贵。", pinyin: "Zhè jiàn yīfu yǒudiǎnr guì.", vi: "Cái áo này hơi đắt." },
+        { zh: "请说慢一点儿。", pinyin: "Qǐng shuō màn yìdiǎnr.", vi: "Làm ơn nói chậm một chút." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "我今天___累。", options: ["有点儿", "一点儿"], answer: 0 },
+        { kind: "choice", prompt: "能便宜___吗？", options: ["有点儿", "一点儿"], answer: 1 },
+      ],
+    },
+    {
+      slug: "noi-gia-tien", category: "特殊表达法 · 钱数表示法", categoryVi: "Cách diễn đạt",
+      title: "Nói giá tiền: 块, 毛, 元", pattern: "Số + 块/元 (+ Số + 毛/角)　·　多少钱？",
+      summary: "Khẩu ngữ dùng 块 và 毛; văn viết, bảng giá dùng 元 và 角.",
+      explanation: [
+        "一块 = 1 tệ, 一毛 = 0,1 tệ. 五块五(毛) = 5,5 tệ. Trước 块 nói 两 chứ không nói 二: 两块.",
+        "Hỏi giá: 这个多少钱？ — Trả lời: 十块.",
+      ],
+      examples: [
+        { zh: "这个苹果多少钱？——三块五。", pinyin: "Zhège píngguǒ duōshao qián? — Sān kuài wǔ.", vi: "Quả táo này bao nhiêu tiền? — Ba tệ rưỡi." },
+        { zh: "一杯咖啡二十八元。", pinyin: "Yì bēi kāfēi èrshíbā yuán.", vi: "Một cốc cà phê 28 tệ." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "这本书___块钱。", options: ["二", "两"], answer: 1 },
+        { kind: "order", tokens: ["这件", "衣服", "多少", "钱"], vi: "Cái áo này bao nhiêu tiền?" },
       ],
     },
   ],

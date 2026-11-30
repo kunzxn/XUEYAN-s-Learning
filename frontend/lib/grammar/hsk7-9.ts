@@ -1,7 +1,7 @@
 import type { GrammarLevelInfo } from "./types";
 
 export const hsk79: GrammarLevelInfo = {
-  level: "7-9", title: "HSK 7–9", stage: "Cao cấp", officialCount: 148,
+  level: "7-9", title: "HSK 7–9", stage: "Cao cấp",
   focus: "Văn viết học thuật và tranh luận: lựa chọn, tăng tiến tu từ, giả thiết văn ngôn, so sánh với 于, các cấu trúc kết luận.",
   points: [
     {

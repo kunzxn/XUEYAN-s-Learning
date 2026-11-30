@@ -1,7 +1,7 @@
 import type { GrammarLevelInfo } from "./types";
 
 export const hsk4: GrammarLevelInfo = {
-  level: "4", title: "HSK 4", stage: "Trung cấp", officialCount: 76,
+  level: "4", title: "HSK 4", stage: "Trung cấp", textbook: "新HSK教程 4A · 4B",
   focus: "Lập luận và bày tỏ quan điểm: câu nhượng bộ, câu điều kiện “dù… cũng”, câu hỏi tu từ, phủ định kép, bị động với 叫/让.",
   points: [
     {
@@ -183,6 +183,128 @@ export const hsk4: GrammarLevelInfo = {
       ],
       exercises: [
         { kind: "order", tokens: ["运动", "使", "人", "健康"], vi: "Vận động khiến con người khỏe mạnh." },
+      ],
+    },
+    {
+      slug: "jinguan-danshi", category: "复句 · 转折复句", categoryVi: "Câu phức",
+      title: "尽管……但是/可是…… — mặc dù… nhưng…", pattern: "尽管 + Sự thật，但是/可是/还是 + …",
+      summary: "Thừa nhận một sự thật nhưng kết quả vẫn không đổi; trang trọng hơn 虽然.",
+      explanation: [
+        "尽管很累，他还是坚持跑完了 = Mặc dù rất mệt, anh ấy vẫn cố chạy hết.",
+        "Khác 即使 (giả thiết chưa xảy ra): 尽管 nói về sự thật đã có.",
+      ],
+      examples: [
+        { zh: "尽管下着大雨，比赛还是照常进行。", pinyin: "Jǐnguǎn xiàzhe dà yǔ, bǐsài háishi zhàocháng jìnxíng.", vi: "Mặc dù trời mưa to, trận đấu vẫn diễn ra bình thường." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "___他很努力，可是成绩还是不太好。", options: ["尽管", "即使", "只要"], answer: 0 },
+      ],
+    },
+    {
+      slug: "yifangmian", category: "复句 · 并列复句", categoryVi: "Câu phức",
+      title: "一方面……另一方面 / 既……又……", pattern: "一方面 A，另一方面 B　·　既 + A + 又/也 + B",
+      summary: "Trình bày hai mặt, hai lý do song song.",
+      explanation: [
+        "我学汉语，一方面是为了工作，另一方面是因为喜欢中国文化.",
+        "既……又…… nối hai tính chất cùng có: 他既聪明又努力 = Anh ấy vừa thông minh vừa chăm chỉ.",
+      ],
+      examples: [
+        { zh: "这家饭店既便宜又干净。", pinyin: "Zhè jiā fàndiàn jì piányi yòu gānjìng.", vi: "Nhà hàng này vừa rẻ vừa sạch." },
+        { zh: "运动一方面能锻炼身体，另一方面能让人放松。", pinyin: "Yùndòng yì fāngmiàn néng duànliàn shēntǐ, lìng yì fāngmiàn néng ràng rén fàngsōng.", vi: "Vận động một mặt giúp rèn luyện cơ thể, mặt khác giúp con người thư giãn." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "她既会唱歌，___会跳舞。", options: ["又", "就", "才"], answer: 0 },
+      ],
+    },
+    {
+      slug: "shouxian-qici", category: "复句 · 承接复句", categoryVi: "Câu phức",
+      title: "首先……其次……最后 — trước hết, tiếp theo, cuối cùng", pattern: "首先 A，其次 B，(最后 C)",
+      summary: "Liệt kê các bước hoặc luận điểm theo thứ tự; dùng nhiều khi nói và viết đoạn văn.",
+      explanation: [
+        "首先要复习生词，其次要多练习口语，最后做几套题.",
+        "Khẩu ngữ hơn: 先……然后…… (HSK 3).",
+      ],
+      examples: [
+        { zh: "首先，我想感谢大家的帮助。", pinyin: "Shǒuxiān, wǒ xiǎng gǎnxiè dàjiā de bāngzhù.", vi: "Trước hết, tôi muốn cảm ơn sự giúp đỡ của mọi người." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "首先要选好专业，___要找到好的学习方法。", options: ["其次", "然而", "因此"], answer: 0 },
+      ],
+    },
+    {
+      slug: "yitian-bi-yitian", category: "固定格式 · 一 + 量词 + 比 + 一 + 量词", categoryVi: "Cấu trúc cố định",
+      title: "一天比一天 — ngày càng…", pattern: "一 + Lượng từ + 比 + 一 + Lượng từ + Adj",
+      summary: "Mức độ tăng dần theo từng đơn vị thời gian hoặc từng cá thể.",
+      explanation: [
+        "天气一天比一天热 = Thời tiết ngày một nóng hơn. 一年比一年好 = năm sau tốt hơn năm trước.",
+        "Với người/vật: 一个比一个漂亮 = ai cũng đẹp, người sau đẹp hơn người trước.",
+      ],
+      examples: [
+        { zh: "他的汉语一天比一天好。", pinyin: "Tā de Hànyǔ yì tiān bǐ yì tiān hǎo.", vi: "Tiếng Trung của anh ấy ngày một giỏi hơn." },
+      ],
+      exercises: [
+        { kind: "order", tokens: ["城市", "一年", "比", "一年", "漂亮"], vi: "Thành phố năm sau đẹp hơn năm trước." },
+      ],
+    },
+    {
+      slug: "laidejii", category: "短语 · 来得及 / 来不及", categoryVi: "Cụm từ cố định",
+      title: "来得及 / 来不及 — kịp / không kịp", pattern: "(还)来得及 + V　·　来不及 + V",
+      summary: "Còn đủ thời gian để làm hay không.",
+      explanation: [
+        "别着急，还来得及 = Đừng vội, vẫn còn kịp. 我来不及吃早饭了 = Tôi không kịp ăn sáng.",
+      ],
+      examples: [
+        { zh: "电影七点开始，现在出发还来得及。", pinyin: "Diànyǐng qī diǎn kāishǐ, xiànzài chūfā hái láidejí.", vi: "Phim 7 giờ bắt đầu, bây giờ xuất phát vẫn còn kịp." },
+        { zh: "早上起晚了，来不及吃早饭。", pinyin: "Zǎoshang qǐ wǎn le, láibují chī zǎofàn.", vi: "Sáng dậy muộn, không kịp ăn sáng." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "只有五分钟了，我们___了，打车吧。", options: ["来得及", "来不及"], answer: 1 },
+      ],
+    },
+    {
+      slug: "si-le", category: "句子成分 · 程度补语（死了/厉害）", categoryVi: "Bổ ngữ",
+      title: "Adj + 死了 / 得厉害 — … chết đi được", pattern: "Adj/Động từ tâm lý + 死了　·　+ 得厉害",
+      summary: "Mức độ cực cao trong khẩu ngữ, thường với cảm giác khó chịu.",
+      explanation: [
+        "累死了 = mệt chết đi được, 饿死了, 热死了. 疼得厉害 = đau dữ dội.",
+        "Cũng dùng với cảm xúc tích cực khi phóng đại: 高兴死了.",
+      ],
+      examples: [
+        { zh: "今天走了两万步，累死了！", pinyin: "Jīntiān zǒule liǎng wàn bù, lèi sǐ le!", vi: "Hôm nay đi hai vạn bước, mệt chết đi được!" },
+        { zh: "他牙疼得厉害。", pinyin: "Tā yá téng de lìhai.", vi: "Anh ấy đau răng dữ dội." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "一天没吃东西，饿___了。", options: ["死", "极", "透"], answer: 0 },
+      ],
+    },
+    {
+      slug: "zaiye-bu", category: "固定格式 · 再也不/没……", categoryVi: "Cấu trúc cố định",
+      title: "再也不 / 再也没 — không bao giờ … nữa", pattern: "再也不 + V（tương lai）　·　再也没 + V（từ đó đến nay）",
+      summary: "Phủ định tuyệt đối từ một thời điểm trở đi.",
+      explanation: [
+        "我再也不迟到了 = Tôi sẽ không bao giờ đến muộn nữa (hứa).",
+        "毕业以后，我再也没见过他 = Từ khi tốt nghiệp, tôi chưa từng gặp lại anh ấy.",
+      ],
+      examples: [
+        { zh: "这家店太贵了，我再也不来了。", pinyin: "Zhè jiā diàn tài guì le, wǒ zài yě bù lái le.", vi: "Cửa hàng này đắt quá, tôi sẽ không bao giờ đến nữa." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "他去了国外以后，我们再也___联系过。", options: ["没", "不"], answer: 0, explain: "Việc từ đó đến nay chưa xảy ra → 再也没." },
+      ],
+    },
+    {
+      slug: "na-laishuo", category: "固定格式 · 拿……来说 / 在……方面", categoryVi: "Cấu trúc cố định",
+      title: "拿……来说 / 在……方面 — lấy … làm ví dụ / về mặt …", pattern: "拿 + Ví dụ + 来说，…　·　在 + Lĩnh vực + 方面，…",
+      summary: "Đưa ví dụ minh họa và giới hạn phạm vi khi trình bày ý kiến.",
+      explanation: [
+        "很多人喜欢运动，拿我来说，每天都跑步 = Nhiều người thích vận động, lấy tôi làm ví dụ, ngày nào cũng chạy bộ.",
+        "在学习方面，他一直很努力 = Về mặt học tập, cậu ấy luôn chăm chỉ.",
+      ],
+      examples: [
+        { zh: "在工作方面，她给了我很多帮助。", pinyin: "Zài gōngzuò fāngmiàn, tā gěile wǒ hěn duō bāngzhù.", vi: "Về mặt công việc, cô ấy đã giúp tôi rất nhiều." },
+      ],
+      exercises: [
+        { kind: "choice", prompt: "中国菜很有特色，___北京烤鸭来说，非常有名。", options: ["拿", "对", "把"], answer: 0 },
       ],
     },
   ],

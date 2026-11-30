@@ -13,21 +13,21 @@ export const grammarHref = (level: string, slug?: string) => `/grammar/hsk-${lev
 function SourceNote() {
   return <details className={s.note}>
     <summary>Nguồn và phạm vi</summary>
-    <p>Danh mục và cách phân loại điểm ngữ pháp theo {GRAMMAR_SOURCE.name} ({GRAMMAR_SOURCE.publisher}). Giải thích, câu ví dụ và bài tập do XUEYAN tự biên soạn bằng tiếng Việt. Mỗi cấp hiện chọn các điểm cốt lõi, chưa phủ toàn bộ số điểm trong chuẩn.</p>
-    <a href={GRAMMAR_SOURCE.url} target="_blank" rel="noreferrer">Thông báo ban hành chuẩn (Bộ Giáo dục Trung Quốc)</a>
+    <p>Điểm ngữ pháp và cấp độ đối chiếu theo {GRAMMAR_SOURCE.name} của {GRAMMAR_SOURCE.publisher} — cũng là đề cương mà bộ {GRAMMAR_SOURCE.textbook} bám theo. Cách phân loại theo {GRAMMAR_SOURCE.standard.name}. Giải thích, câu ví dụ và bài tập do XUEYAN tự biên soạn bằng tiếng Việt, không sao chép giáo trình. Mỗi cấp hiện chọn các điểm cốt lõi, chưa phủ toàn bộ đề cương.</p>
+    <a href={GRAMMAR_SOURCE.url} target="_blank" rel="noreferrer">Đề cương thi HSK 3.0 (chinesetest.cn)</a>
   </details>;
 }
 
 export function GrammarCatalog() {
   return <PublicLayout>
-    <PageTitle title="Ngữ pháp HSK" description="Học cấu trúc câu theo đúng khung chuẩn HSK 3.0: giải thích bằng tiếng Việt, ví dụ có phát âm và bài luyện ngay sau mỗi điểm." />
+    <PageTitle title="Ngữ pháp HSK" description="Học cấu trúc câu theo đề cương thi HSK 3.0 và bộ giáo trình 新HSK教程: giải thích bằng tiếng Việt, ví dụ có phát âm và bài luyện ngay sau mỗi điểm." />
     <ol className={hsk.path}>
       {grammarLevels.map((level, i) => <li key={level.level} className={hsk.step} style={{ "--i": i } as React.CSSProperties}>
         <Link className={hsk.level} data-first={i === 0 || undefined} href={grammarHref(level.level)} aria-label={`Ngữ pháp ${level.title}`}>
           <span className={hsk.numeral} aria-hidden="true" lang="zh-Hans">{numerals[level.level]}</span>
           <span className={hsk.levelBody}>
             <strong>{level.title} · {level.stage}</strong>
-            <span className={hsk.count}>{level.points.length} bài · chuẩn có {level.officialCount} điểm ngữ pháp</span>
+            <span className={hsk.count}>{level.points.length} bài{level.syllabusCount ? ` · đề cương có ${level.syllabusCount} điểm` : ""}{level.textbook ? ` · theo ${level.textbook}` : ""}</span>
             {i === 0 && <span className={hsk.start}>Bắt đầu từ đây</span>}
             <GrammarLevelProgress level={level.level} slugs={level.points.map(p => p.slug)} />
           </span>
