@@ -15,6 +15,7 @@ import {roleHome} from "@/lib/workspace-roles";
 const navigation = [
   { label: "Đăng nhập", href: "/login" },
   { label: "Lộ trình HSK", href: "/vocabulary" },
+  { label: "Ngữ pháp", href: "/grammar" },
   { label: "Từ điển", href: "/dictionary" },
   { label: "Giáo viên", href: "/teachers" },
   { label: "Tài nguyên", href: "/resources" },

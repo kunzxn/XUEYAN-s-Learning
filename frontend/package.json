@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check:routes": "node scripts/check-routes.mjs",
-    "check:navigation": "node scripts/audit-navigation.mjs"
+    "check:navigation": "node scripts/audit-navigation.mjs",
+    "check:grammar": "node scripts/check-grammar.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.49.0",
