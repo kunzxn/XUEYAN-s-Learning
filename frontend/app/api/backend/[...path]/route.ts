@@ -34,8 +34,11 @@ async function proxy(request: NextRequest, { params }: { params: Promise<{path:s
     const headers=new Headers({"Content-Type":upstream.headers.get("Content-Type")??"application/json","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});
     // Chỉ CDN của Vercel giữ bản đệm (trình duyệt vẫn no-store). Database Azure ngủ khi vắng người dùng và mất ~1 phút để dậy:
     // stale-while-revalidate trả ngay bản cũ, còn lần gọi API chạy ngầm để làm mới cũng đánh thức database.
-    if(publicCatalog&&upstream.status===200&&!upstream.headers.getSetCookie().length)headers.set("Vercel-CDN-Cache-Control","s-maxage=3600, stale-while-revalidate=604800");
-    for(const cookie of [...refreshedCookies,...upstream.headers.getSetCookie()])headers.append("Set-Cookie",cookie);
+    // Chỉ chuyển cookie của ứng dụng (xueyan_*). Azure App Service tự gắn ARRAffinity cho domain azurewebsites.net:
+    // trình duyệt bỏ qua cookie đó, nhưng nếu giữ lại thì Vercel coi phản hồi là riêng tư và không lưu đệm được.
+    const appCookies=[...refreshedCookies,...upstream.headers.getSetCookie()].filter(cookie=>/^xueyan_/i.test(cookie.trimStart()));
+    if(publicCatalog&&upstream.status===200&&!appCookies.length)headers.set("Vercel-CDN-Cache-Control","s-maxage=3600, stale-while-revalidate=604800");
+    for(const cookie of appCookies)headers.append("Set-Cookie",cookie);
     return new Response(upstream.status===204?null:await upstream.arrayBuffer(),{status:upstream.status,headers});
   }catch(error){console.error("[api-proxy] upstream unreachable:",(error as Error).message);return Response.json({error:"Hệ thống đang bận hoặc mất kết nối. Dữ liệu chưa được lưu, hãy thử lại sau ít phút."},{status:503});}
 }
