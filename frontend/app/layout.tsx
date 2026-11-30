@@ -1,4 +1,5 @@
 import {SessionProvider} from "@/lib/session";
+import {ServerWakeNotice} from "@/components/ui/ServerWakeNotice";
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Noto_Sans_SC, Noto_Serif_SC, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="vi" suppressHydrationWarning className={`${beVietnamPro.variable} ${notoSansSc.variable} ${notoSerifSc.variable} ${sourceSerif.variable}`}>
       <head><script dangerouslySetInnerHTML={{__html:themeScript}}/></head>
-      <body><SessionProvider>{children}</SessionProvider></body>
+      <body><SessionProvider>{children}</SessionProvider><ServerWakeNotice/></body>
     </html>
   );
 }

@@ -53,5 +53,7 @@ if(args.Contains("--bootstrap-admin")){
  await scope.ServiceProvider.GetRequiredService<IAuthService>().Bootstrap(Environment.GetEnvironmentVariable("XUEYAN_ADMIN_EMAIL")??throw new Exception("Set XUEYAN_ADMIN_EMAIL."),Environment.GetEnvironmentVariable("XUEYAN_ADMIN_PASSWORD")??throw new Exception("Set XUEYAN_ADMIN_PASSWORD."));
  Console.WriteLine("Admin created. No password was printed.");return;
 }
+// App Service cũng ngủ khi vắng người: lúc API vừa khởi động thường có người đang chờ, nên đánh thức database song song.
+app.Lifetime.ApplicationStarted.Register(()=>app.Services.GetRequiredService<Database>().Warmup());
 app.Run();
 public partial class Program;

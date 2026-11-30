@@ -7,8 +7,9 @@ public sealed class AuthController(IAuthService service,ICurrentActor current,IH
 {
     [AllowAnonymous,HttpGet("session"),ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
     public Task<IActionResult> Session(){
+        // Kể cả khi đã đăng nhập (JWT không cần DB): đánh thức database sớm nhất có thể cho các request dữ liệu ngay sau.
+        database?.Warmup();
         if(HttpContext.Items[JwtAuthentication.ActorKey] is not Actor actor){
-            database?.Warmup();
             if(Request.Cookies.ContainsKey("xueyan_session")||Request.Cookies.ContainsKey("xueyan_refresh")||Request.Headers.ContainsKey("Authorization"))return Task.FromResult<IActionResult>(Unauthorized(new{error="Phiên đăng nhập cần được làm mới."}));
             return Task.FromResult<IActionResult>(new JsonResult(null));
         }
